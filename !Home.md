@@ -163,7 +163,7 @@
 | `Tool`    | [`marp`](https://marp.app/)                                            |                 |                 | Opt.3 (offline)    |                 |                   |
 | `Tool`    | [`arxiv-latex-merger`](https://github.com/iokarkan/arxiv-latex-merger) | Y               |                 |                    |                 |                   |
 
-### 4.2 Video Download
+### 4.2 Scene: Video Download
 
 | Scene: Video download        | Platform          | Type | Note                       | URL                                                |
 | ---------------------------- | ----------------- | ---- | -------------------------- | -------------------------------------------------- |
