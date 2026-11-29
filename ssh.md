@@ -25,6 +25,21 @@ sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist
 sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
 ```
 
+## ssh config for jumphost (template)
+
+```text
+Host $JUMP-A
+    HostName $HOST_A
+    User $USER_A
+    Port $PORT_A
+
+Host $INNER-B
+    HostName $HOST_B
+    User $USER_B
+    Port $PORT_B
+    ProxyJump $JUMP-A
+```
+
 ## ssh-copy-id
 
 1. In VPS's `/etc/ssh/sshd_config`, set this, then restart ssh service.
