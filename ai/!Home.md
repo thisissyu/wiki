@@ -1,6 +1,24 @@
-# [study-ai] Home
+# [ai] Home
 
 ## Paper tools
+
+| Stage                                      | Tools                                         | Choose                                  |
+| ------------------------------------------ | --------------------------------------------- | --------------------------------------- |
+| 1. Gauge the question _(optional)_         | Consensus / Perplexity                        | Pick one                                |
+| 2. Find papers                             | Semantic Scholar / Google Scholar / Undermind | Pick one (Undermind for complex topics) |
+| 3. Explore related papers                  | ResearchRabbit / Connected Papers / Litmaps   | Pick one                                |
+| 4. Screen and extract _(many papers only)_ | Elicit / SciSpace                             | Pick one                                |
+| 5. Read deeply                             | alphaXiv / SciSpace / Explainpaper / LLMs     | Pick one                                |
+| 6. Work across papers                      | NotebookLM / LLM Projects                     | Pick one                                |
+| 7. Check citations _(when writing)_        | Scite                                         | Only option                             |
+
+| URL                                        | Description |
+| ------------------------------------------ | ----------- |
+| ⭐<https://www.semanticscholar.org/>       |             |
+| ⭐<https://alphaxiv.org>                   |             |
+| ⭐<https://paperswithcode.co>              |             |
+| ⭐<https://huggingface.co/papers/trending> |             |
+| ⭐<https://openreview.net>                 |             |
 
 | URL                                                                                                                                   | Description |
 | ------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -10,43 +28,6 @@
 | ⭐<https://arxiv.org/list/cs.CV/2026-01>                                                                                              | One month   |
 | ⭐<https://arxiv.org/search/?query=streaming+semantic+3d+reconstruction&searchtype=all&abstracts=show&order=-submitted_date&size=200> | One field   |
 | ⭐<https://arxiv.org/search/advanced>                                                                                                 | Search      |
-| ⭐<https://openreview.net>                                                                                                            |             |
-
-| URL                                              |
-| ------------------------------------------------ |
-| <https://paperswithcode.co/tasks/agents>         |
-| <https://paperswithcode.co/methods/agent>        |
-| <https://paperswithcode.co/methods/agent-skills> |
-| <https://paperswithcode.co/conferences>          |
-
-| URL                                                                      |
-| ------------------------------------------------------------------------ |
-| <https://paperswithcode.co/conferences/iclr-2026/agents>                 |
-| <https://paperswithcode.co/conferences/iclr-2026/coding-agents>          |
-| <https://paperswithcode.co/conferences/iclr-2026/computer-use-agents>    |
-| <https://paperswithcode.co/conferences/icra-2026/agents>                 |
-| <https://paperswithcode.co/conferences/cvpr-2026/agents>                 |
-| <https://paperswithcode.co/conferences/cvpr-2026/computer-use-agents>    |
-| <https://paperswithcode.co/conferences/iclr-2025/agents>                 |
-| <https://paperswithcode.co/conferences/iclr-2025/coding-agents>          |
-| <https://paperswithcode.co/conferences/iclr-2025/computer-use-agents>    |
-| <https://paperswithcode.co/conferences/cvpr-2025/agents>                 |
-| <https://paperswithcode.co/conferences/cvpr-2025/computer-use-agents>    |
-| <https://paperswithcode.co/conferences/icml-2025/agents>                 |
-| <https://paperswithcode.co/conferences/icml-2025/coding-agents>          |
-| <https://paperswithcode.co/conferences/icml-2025/computer-use-agents>    |
-| <https://paperswithcode.co/conferences/iccv-2025/agents>                 |
-| <https://paperswithcode.co/conferences/iccv-2025/computer-use-agents>    |
-| <https://paperswithcode.co/conferences/neurips-2025/agents>              |
-| <https://paperswithcode.co/conferences/neurips-2025/coding-agents>       |
-| <https://paperswithcode.co/conferences/neurips-2025/computer-use-agents> |
-
-| URL                           | Description |
-| ----------------------------- | ----------- |
-| <https://searchthearxiv.com/> |             |
-| <https://arxivxplorer.com/>   |             |
-| <https://deerlit.com/>        |             |
-| <https://elicit.com/>         |             |
 
 | URL                                                   | Description             |
 | ----------------------------------------------------- | ----------------------- |
@@ -61,15 +42,19 @@
 | <https://www.paperdigest.org/rewriter/>               |                         |
 | <https://resources.paperdigest.org/>                  |                         |
 
+| URL                           | Description |
+| ----------------------------- | ----------- |
+| <https://searchthearxiv.com/> |             |
+| <https://arxivxplorer.com/>   |             |
+| <https://deerlit.com/>        |             |
+
 | URL                                                            | Description                                                                                                                                                                                                                                                                                         |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ⭐<https://chatpaper.com>                                      | For searching older arxiv papers.                                                                                                                                                                                                                                                                   |
-| ⭐<https://huggingface.co/papers/trending>                     | For trending papers.                                                                                                                                                                                                                                                                                |
 | ⭐<https://chinarxiv.chatpaper.top/>                           | ChinArXiv论文翻译器                                                                                                                                                                                                                                                                                 |
 | <https://hjfy.top/>                                            | 幻觉翻译                                                                                                                                                                                                                                                                                            |
 | <https://papers.cool>                                          | Immersive Paper Discovery                                                                                                                                                                                                                                                                           |
 | <https://www.connectedpapers.com/>                             |                                                                                                                                                                                                                                                                                                     |
-| <https://www.semanticscholar.org/>                             |                                                                                                                                                                                                                                                                                                     |
 | <https://github.com/trending>                                  | See what the GitHub community is most excited about today.                                                                                                                                                                                                                                          |
 | <https://github.com/bytedance/pasa> / <https://pasa-agent.ai/> | PaSa -- an advanced paper search agent powered by large language models. It can autonomously make a series of decisions, including invoking search tools, reading papers, and selecting relevant references, to ultimately obtain comprehensive and accurate results for complex scholarly queries. |
 | <https://dw-dengwei.github.io/daily-arXiv-ai-enhanced>         |                                                                                                                                                                                                                                                                                                     |
@@ -78,13 +63,13 @@
 
 | URL                                                               | Description                                        |
 | ----------------------------------------------------------------- | -------------------------------------------------- |
+| ⭐<https://ccfddl.com>                                            | CCF Recommendation Conference Deadline Countdowns. |
+| <https://openaccess.thecvf.com/menu>                              | Computer Vision Foundation open access             |
 | <https://cvpr.thecvf.com/Conferences/2025/News>                   | CVPR 2025 news                                     |
 | <https://cvpr.thecvf.com/Conferences/2025/News/Awards_Press>      | CVPR 2025 best papers                              |
 | <https://cvpr.thecvf.com/virtual/2025/events/AwardCandidates2025> | CVPR 2025 best paper candidates                    |
 | <https://cvpr.thecvf.com/Conferences/2025/AcceptedPapers>         | CVPR Accepted papers                               |
 | <https://aideadlin.es>                                            | AI Conference Deadlines by Papers With Code        |
-| <https://ccfddl.com>                                              | CCF Recommendation Conference Deadline Countdowns. |
-| <https://openaccess.thecvf.com/menu>                              | Computer Vision Foundation open access             |
 
 ## Google products
 
