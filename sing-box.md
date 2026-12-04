@@ -85,10 +85,11 @@
 1. Speed test and optimize
 
    ```bash
-   # Speed test
-   bash <(curl -sL https://run.NodeQuality.com)
-   # Optimize TCP
+   # Optimize TCP:
    bash <(curl -fsSL https://raw.githubusercontent.com/Kylin010/tcpfit/main/tcpfit.sh)
+   # Speed test:
+   bash <(curl -sL https://run.NodeQuality.com)
+   bash <(curl -fsSL https://raw.githubusercontent.com/ibsgss/TcpQuality/main/runTcpQuality.sh)
    ```
 
 ## Deploy s-ui in VPS
