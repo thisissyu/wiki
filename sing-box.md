@@ -30,7 +30,7 @@
       reboot
       ```
 
-1. In VPS, run command below and get vless link in console output
+1. In VPS, run command below and get hy2 link in console output
 
    ```bash
    bash <(wget -qO- -o- https://github.com/233boy/sing-box/raw/main/install.sh)
@@ -85,10 +85,11 @@
 1. Speed test and optimize
 
    ```bash
-   # Speed test
-   bash <(curl -sL https://run.NodeQuality.com)
-   # Optimize TCP
+   # Optimize TCP:
    bash <(curl -fsSL https://raw.githubusercontent.com/Kylin010/tcpfit/main/tcpfit.sh)
+   # Speed test:
+   bash <(curl -sL https://run.NodeQuality.com)
+   bash <(curl -fsSL https://raw.githubusercontent.com/ibsgss/TcpQuality/main/runTcpQuality.sh)
    ```
 
 ## Deploy s-ui in VPS
