@@ -11,126 +11,6 @@ sudo systemctl enable --now clash-verge-service
 sudo systemctl status clash-verge-service
 ```
 
-## Global extend config and script
-
-1. Default path
-
-| System  | Global External Config                                                                        | Global External Script                                                                       |
-| ------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Linux   | `~/.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Merge.yaml`                | `~/.local/share/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js`                |
-| macOS   | `~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev/profiles/Merge.yaml` | `~/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev/profiles/Script.js` |
-| Windows | `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev\profiles\Merge.yaml`                     | `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev\profiles\Script.js`                     |
-
-1. Clash verge -> Profiles -> Global Extend Config -> Double click it
-
-   ```yaml
-   # Profile Enhancement Merge Template for Clash Verge
-
-   profile:
-     store-selected: true
-
-   dns:
-     # Prevent `/etc/hosts` wrong dns parser pollution.
-     use-system-hosts: false
-
-   tun:
-     # Fix SSH large-packet drops and stalled handshakes caused by Clash TUN's default MTU of 9000 in WSL2 mirrored mode
-     mtu: 1500
-   ```
-
-1. Clash verge -> Profiles -> Global Extend Script -> Double click it
-
-   ```javascript
-   // Define main function (script entry)
-
-   function main(config, profileName) {
-     config.dns = config.dns || {};
-     config.dns["respect-rules"] = true;
-     // respect-rules needs to config proxy-server-nameserver
-     if (!config.dns["proxy-server-nameserver"]) {
-       config.dns["proxy-server-nameserver"] = ["https://doh.pub/dns-query"];
-     }
-
-     // Enable all proxies' udp functionality by default
-     for (const proxy of config.proxies || []) {
-       proxy.udp = true;
-     }
-
-     const directRules = [
-       // Example: Set target IP direct (replace to real IPv4).
-       // - "IP-CIDR,1.2.3.4/32,DIRECT,no-resolve"
-
-       // Localhost
-       "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
-
-       // Local WIFI
-       "IP-CIDR,192.168.31.0/24,DIRECT,no-resolve",
-
-       // School inner net
-       "IP-CIDR,10.102.32.202/32,DIRECT,no-resolve",
-       "IP-CIDR,10.102.32.203/32,DIRECT,no-resolve",
-
-       // School public net
-       // "IP-CIDR,a.b.c.d/32,DIRECT,no-resolve",
-
-       // My public net
-       // "IP-CIDR,a.b.c.d/32,DIRECT,no-resolve",
-
-       // Public China DNS server
-       "IP-CIDR,114.114.114.114/32,DIRECT,no-resolve",
-       "IP-CIDR,223.5.5.5/32,DIRECT,no-resolve",
-
-       // Other public net
-       "DOMAIN-SUFFIX,cn,DIRECT",
-       "DOMAIN-SUFFIX,netease.com,DIRECT",
-       "DOMAIN-SUFFIX,163.com,DIRECT",
-       "DOMAIN-SUFFIX,aliyun.com,DIRECT",
-       "DOMAIN-SUFFIX,deepseek.com,DIRECT",
-       "DOMAIN-SUFFIX,baidu.com,DIRECT",
-       "DOMAIN-SUFFIX,qq.com,DIRECT",
-       "DOMAIN-SUFFIX,tencent.com,DIRECT",
-       "DOMAIN-SUFFIX,jianguoyun.com,DIRECT",
-       "DOMAIN-SUFFIX,servicewechat.com,DIRECT",
-       "DOMAIN-SUFFIX,weixinbridge.com,DIRECT",
-     ];
-     config.rules = [...directRules, ...(config.rules || [])];
-
-     // Enable Mihomo built-in DNS
-     config.dns = config.dns || {};
-     // respect-rules needs to config proxy-server-nameserver
-     if (!config.dns["proxy-server-nameserver"]) {
-       config.dns["proxy-server-nameserver"] = ["https://doh.pub/dns-query"];
-     }
-     config.dns["respect-rules"] = true;
-
-     return config;
-   }
-   ```
-
-## Set chain proxy
-
-Create a new profile (proxies are copied from your other profiles)
-
-```yaml
-# Profile Template for Clash Verge
-mixed-port: 7890
-allow-lan: true
-bind-address: "*"
-mode: rule
-
-proxies:
-  - { name: "US", ..., dialer-proxy: "HK" }
-  - { name: "HK", ... }
-
-proxy-groups:
-  # NOTE: The first proxy here will be the default one. so you should put outbound proxy to first to prevent connection leak.
-  - { name: MyGroup, type: select, proxies: ["US", "HK"] }
-
-rules:
-  # Default internetional. Set others to go through this proxy.
-  - "MATCH,MyGroup"
-```
-
 ## Kill Switch with nftables (Debian + Clash Verge Rev)
 
 Objective:
@@ -279,6 +159,80 @@ Objective:
    Core principle: Clash controls traffic routing, while nftables prevents regular outbound traffic from bypassing Clash.
 
    Note: This configuration protects conventional IP outbound and forwarded traffic. It does not guarantee absolute leak prevention for every protocol, isolated network namespace, or privileged operation.
+
+### Allow Tailscale peers (optional, for tailscale + kill switch)
+
+1. In `/etc/nftables.d/clash-guard.nft`, add these lines inside `output_guard`, just before `counter drop`:
+
+   ```nft
+   oifname "tailscale0" accept
+   oifname { "wlp3s0", "enp2s0" } udp sport 41641 accept
+   ```
+
+   The second line allows direct peer-to-peer traffic (default port `41641`; change it if `tailscaled --port` differs). Otherwise Tailscale falls back to relays; verify with `tailscale status`.
+
+1. Check the file with `sudo nft -c -f /etc/nftables.d/clash-guard.nft`. If the check passes, reboot when convenient to load the saved rules.
+
+1. (optional) To apply the rules immediately, without rebooting, run:
+
+   ```bash
+   sudo nft -f - <<'EOF'
+   insert rule inet clash_guard output_guard oifname "tailscale0" accept
+   insert rule inet clash_guard output_guard oifname { "wlp3s0", "enp2s0" } udp sport 41641 accept
+   EOF
+   ```
+
+### Make DNS work with LAN exclusion (optional, for tailscale + kill switch)
+
+In some cases (for example, tailscale on windows), we need to add all private ip ranges into `tun.route-exclude-address`.
+
+But in this situation, if we switch to linux with the same clash profile, and with using kill switch, the apt will fails because the system LAN resolver lives in this field → never enters the TUN → the nft kill switch drops it.
+
+So in this case, we need to set a global DNS resolver that is independent of the LAN.
+
+These addresses are only a placeholder destination. clash runtime config `dns-hijack: any:53` intercepts the packet inside the TUN and mihomo answers it with its own nameserver. The public resolver is never actually contacted.
+
+```bash
+sudo vim /etc/NetworkManager/conf.d/99-dns-none.conf
+```
+
+```text
+[main]
+dns=none
+```
+
+```bash
+sudo vim /etc/resolv.conf
+```
+
+Comment the existing nameserver lines and add the following:
+
+```text
+nameserver 223.5.5.5
+nameserver 119.29.29.29
+```
+
+```bash
+sudo systemctl reload NetworkManager
+```
+
+## Specify take care of ssh network traffic
+
+For example: SSH → local Clash → 192.168.31.224 on port 22
+
+```bash
+sudo apt install netcat-openbsd
+vim ~/.ssh/config
+```
+
+```text
+Host 192.168.31.224
+    ProxyCommand /usr/bin/nc.openbsd -X 5 -x 127.0.0.1:7897 %h %p
+```
+
+```bash
+ssh user@192.168.31.224
+```
 
 ## DNS Configuration
 
