@@ -3,94 +3,97 @@
 ## Installation
 
 ```bash
-# Install opencode
-brew install anomalyco/tap/opencode
-
-# Install oh-my-opencode
-brew tap oven-sh/bun
-brew install bun
-bunx oh-my-opencode install
+brew install opencode
 ```
 
-## Add custom provider
-
-> Ref: <https://opencode.ai/docs/providers/#custom-provider>
+### Install from source without sudo
 
 ```bash
-opencode auth login
+# 1. Find the latest version
+VERSION="$(curl -fsSL https://opencode.ai/update/api/latest/cli/npm | jq -r '.version')"
+# {"channel":"latest","name":"cli","distribution":"npm","version":"2.5.1",...}
+
+# 2. Download the platform tarball and drop the binary in place
+mkdir -p "$HOME/.vocal/opencode/bin"
+curl -fsSL -o /tmp/oc-cli.tgz https://registry.npmjs.org/@opencode/cli-linux-x64/-/cli-linux-x64-"$VERSION".tgz
+tmp=$(mktemp -d /tmp/oc-extract.XXXXXX)
+tar -xzf /tmp/oc-cli.tgz -C "$tmp"
+install -m 755 "$tmp/package/bin/opencode" "$HOME/.vocal/opencode/bin/opencode"
+rm -rf "$tmp" /tmp/oc-cli.tgz
+
+# 3. Verify
+opencode --version
 ```
 
-`~/.config/opencode/opencode.json`
+## Configuration
+
+### Model settings
+
+> Ref: <https://opencode.ai/docs/providers/#custom>
+
+```bash
+mkdir -p ~/.config/opencode
+vim ~/.config/opencode/opencode.json
+```
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "my-custom": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "my-custom",
-      "options": {
-        "baseURL": "https://api.siliconflow.cn/v1"
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "allow"
+    }
+  ],
+  "model": "my-provider/my-model-id",
+  "providers": {
+    "my-provider": {
+      "name": "my-provider",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://your-api.example.com/v1",
+        "apiKey": "{env:CUSTOM_API_KEY}"
       },
       "models": {
-        "deepseek-ai/DeepSeek-R1": {
-          "name": "deepseek-ai/DeepSeek-R1"
+        "my-model-id": {
+          "name": "My Model Name"
         }
       }
     }
+  }
+}
+```
+
+```bash
+opencode service restart
+```
+
+### Basic settings
+
+```bash
+vim ~/.config/opencode/cli.json
+```
+
+```bash
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "keybinds": {
+    "session.background": "none",
+    "command.palette.show": "none",
+    "input.move.up": "up,ctrl+p",
+    "input.move.down": "down,ctrl+n",
+    "session.first": "none",
+    "prompt.editor": "ctrl+g"
   },
-  "plugin": ["oh-my-opencode"],
-  "permission": {
-    "*": "allow"
+  "theme": {
+    "name": "catppuccin-frappe"
+  },
+  "tabs": {
+    "mode": "off"
+  },
+  "session": {
+    "sidebar": "hide"
   }
 }
 ```
-
-`~/.local/share/opencode/auth.json`
-
-```json
-{
-  "my-custom": {
-    "type": "api",
-    "key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-  }
-}
-```
-
-`~/.config/opencode/oh-my-opencode.json`
-
-```json
-{
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
-  "agents": {
-    "Sisyphus": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "Planner-Sisyphus": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "librarian": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "explore": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "oracle": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "frontend-ui-ux-engineer": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "document-writer": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "multimodal-looker": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    }
-  }
-}
-```
-
-## Add skills
-
-> Ref: <https://opencode.ai/docs/skills/#place-files>
