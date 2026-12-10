@@ -3,94 +3,78 @@
 ## Installation
 
 ```bash
-# Install opencode
-brew install anomalyco/tap/opencode
-
-# Install oh-my-opencode
-brew tap oven-sh/bun
-brew install bun
-bunx oh-my-opencode install
+brew install opencode
 ```
 
-## Add custom provider
+## Configuration
 
-> Ref: <https://opencode.ai/docs/providers/#custom-provider>
+### Model settings
+
+> Ref: <https://opencode.ai/docs/providers/#custom>
 
 ```bash
-opencode auth login
+mkdir -p ~/.config/opencode
+vim ~/.config/opencode/opencode.json
 ```
-
-`~/.config/opencode/opencode.json`
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "my-custom": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "my-custom",
-      "options": {
-        "baseURL": "https://api.siliconflow.cn/v1"
+  "model": "my-provider/my-model-id",
+  "providers": {
+    "my-provider": {
+      "name": "my-provider",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://your-api.example.com/v1",
+        "apiKey": "{env:CUSTOM_API_KEY}"
       },
       "models": {
-        "deepseek-ai/DeepSeek-R1": {
-          "name": "deepseek-ai/DeepSeek-R1"
+        "my-model-id": {
+          "name": "My Model Name"
         }
       }
     }
   },
-  "plugin": ["oh-my-opencode"],
-  "permission": {
-    "*": "allow"
-  }
-}
-```
-
-`~/.local/share/opencode/auth.json`
-
-```json
-{
-  "my-custom": {
-    "type": "api",
-    "key": "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-  }
-}
-```
-
-`~/.config/opencode/oh-my-opencode.json`
-
-```json
-{
-  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-opencode/master/assets/oh-my-opencode.schema.json",
-  "agents": {
-    "Sisyphus": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "Planner-Sisyphus": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "librarian": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "explore": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "oracle": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "frontend-ui-ux-engineer": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "document-writer": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
-    },
-    "multimodal-looker": {
-      "model": "my-custom/deepseek-ai/DeepSeek-R1"
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "allow"
     }
-  }
+  ]
 }
 ```
 
-## Add skills
+```bash
+opencode service restart
+```
 
-> Ref: <https://opencode.ai/docs/skills/#place-files>
+### Basic settings
+
+```bash
+vim ~/.config/opencode/cli.json
+```
+
+```bash
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "keybinds": {
+    "session.background": "none",
+    "command.palette.show": "none",
+    "input.move.up": "up,ctrl+p",
+    "input.move.down": "down,ctrl+n",
+    "session.first": "none",
+    "prompt.editor": "ctrl+g"
+  },
+  "theme": {
+    "name": "system"
+  },
+  "tabs": {
+    "mode": "off"
+  },
+  "session": {
+    "sidebar": "hide"
+  }
+}
+```
