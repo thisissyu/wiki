@@ -47,6 +47,7 @@
 | `eslockdec`         | Linux/Mac/Windows | GUI  | Unlock eslock file                  | <https://github.com/Rambin/eslockdec>                                    |
 | `BaiduPCS-Go`       | Linux/Mac/Windows | CLI  | Baidunetdisk CLI                    | <https://github.com/qjfoidnh/BaiduPCS-Go>                                |
 | `nvtop` or `nvitop` | Linux/Mac/Windows | TUI  | Check GPU status in terminal        | <https://github.com/Syllo/nvtop> / <https://github.com/XuehaiPan/nvitop> |
+| `Devolutions RDM`   | Linux/Mac/Windows | GUI  | Remote desktop                      | <https://devolutions.net/remote-desktop-manager/>                                              |
 | `trans`             | Linux/Mac         | CLI  | Language translate                  | <https://github.com/soimort/translate-shell>                             |
 | `chafa`             | Linux/Mac         | CLI  | Terminal image renderer             | <https://github.com/hpjansson/chafa>                                     |
 | `gh-dash`           | Linux/Mac         | TUI  | Github dashboard                    | <https://github.com/dlvhdr/gh-dash>                                      |
