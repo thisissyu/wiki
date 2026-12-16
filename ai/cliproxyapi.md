@@ -116,6 +116,11 @@ proxy-url: "http://yourname:yourpassword@127.0.0.1:7897"
 
 # Ref: https://github.com/router-for-me/CLIProxyAPI/discussions/2728
 disable-cooling: true
+
+upstream:
+  codex:
+    # NOTE: Try to solve this: `Selected model is at capacity`
+    stream-bootstrap-buffering: true
 ```
 
 ## Usage
