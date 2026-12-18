@@ -30,6 +30,14 @@
       reboot
       ```
 
+      If IPv4 keeps disappearing and `dhcpcd` logs `10 second defence failed`, use the VPS console to disable ARP conflict checks for that interface. Replace `ens18` with the name from `ip -br link`.
+
+      ```bash
+      printf '\ninterface ens18\nnoarp\n' >> /etc/dhcpcd.conf
+      systemctl restart networking
+      ip -4 addr
+      ```
+
 1. In VPS, run command below and get hy2 link in console output
 
    ```bash
