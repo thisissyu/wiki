@@ -10,6 +10,28 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 
 ## Configuration
 
+### Basic settings
+
+```bash
+hermes config edit
+```
+
+```yaml
+model:
+  default: "gpt-6.2-sol"
+  provider: "custom"
+  api_key: "your-key-here"
+  base_url: "http://127.0.0.1:38317/v1"
+  api_mode: chat_completions
+terminal:
+  backend: "local"
+display:
+  show_reasoning: false
+  vim_mode: false
+approvals:
+  mode: "off"
+```
+
 ### (Optional) Wrap built-in browser to bundle libs
 
 ```bash
@@ -80,19 +102,4 @@ exec xvfb-run -a -s '-screen 0 1366x900x24' sh -c '
         "$vnc_root/usr/bin/x11vnc" -rfbport 35901 -rfbportv6 35901 \
         -rfbauth "$HOME/.vnc/passwd" -forever
 ' sh "$runtime" "$vnc_root"
-```
-
-### Provider and model
-
-```bash
-hermes config edit
-```
-
-```yaml
-model:
-  default: "gpt-6.2-sol"
-  provider: "custom"
-  api_key: "your-key-here"
-  base_url: "http://127.0.0.1:38317/v1"
-  api_mode: chat_completions
 ```
