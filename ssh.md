@@ -25,6 +25,23 @@ sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist
 sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
 ```
 
+### Windows installation
+
+```powershell
+# Install openssh server, and
+winget install --id Microsoft.OpenSSH.Preview -e --accept-source-agreements --accept-package-agreements
+Start-Service sshd
+Set-Service -Name sshd -StartupType Automatic
+
+# Set default shell to PowerShell 7
+Set-ItemProperty -Path 'HKLM:\SOFTWARE\OpenSSH' -Name DefaultShell -Type String -Value 'C:\Program Files\PowerShell\7\pwsh.exe'
+
+# (Optional) Set port to 2222
+nvim C:\ProgramData\ssh\sshd_config
+New-NetFirewallRule -Name sshd-2222 -DisplayName 'OpenSSH Server (sshd 2222)' -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 2222
+Restart-Service sshd
+```
+
 ## ssh config for jumphost (template)
 
 ```text
