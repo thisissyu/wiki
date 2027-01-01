@@ -223,11 +223,14 @@ Objective:
 > sudo bash -c 'echo $$ > /sys/fs/cgroup/system.slice/tailscaled.service/cgroup.procs; exec tailscale netcheck'
 > ```
 
-### Make DNS work with LAN exclusion (optional, for tailscale + kill switch)
+## Make DNS work with LAN exclusion (optional, for tailscale)
 
-In some cases (for example, tailscale on windows), we need to add all private ip ranges into `tun.route-exclude-address`.
+In some cases (for example, tailscale on windows), we need to add all private ip ranges into `tun.route-exclude-address` to prevent loopback problem.
 
-But in this situation, if we switch to linux with the same clash profile, and with using kill switch, the apt will fails because the system LAN resolver lives in this field → never enters the TUN → the nft kill switch drops it.
+But in this situation:
+
+- if we switch to linux with the same clash profile, and with using kill switch, the apt will fails because the system LAN resolver lives in this field → never enters the TUN → the nft kill switch drops it.
+- if we want to visit some website aboard, the system resolver will also fail because it is not allowed to go out of the LAN.
 
 So in this case, we need to set a global DNS resolver that is independent of the LAN.
 
@@ -249,8 +252,8 @@ sudo vim /etc/resolv.conf
 Comment the existing nameserver lines and add the following:
 
 ```text
+nameserver 114.114.114.114
 nameserver 223.5.5.5
-nameserver 119.29.29.29
 ```
 
 ```bash
