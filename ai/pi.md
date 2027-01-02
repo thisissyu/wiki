@@ -54,6 +54,7 @@ brew install pi-coding-agent
    ```json
    {
      "defaultProvider": "my-provider",
-     "defaultModel": "your-model-id"
+     "defaultModel": "your-model-id",
+     "defaultThinkingLevel": "medium"
    }
    ```
